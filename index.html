@@ -44,14 +44,14 @@
         <div class="hero-cta">
           <a class="btn invite" href="#">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6ZM8.3 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm7.4 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/></svg>
-            <span data-en="Add to my server">Adicionar ao meu servidor</span>
+            <span data-en="Try 7 days free">Testar 7 dias grátis</span>
           </a>
           <a class="btn btn-ghost" href="#recursos" data-en="See what it does">Ver o que ele faz</a>
         </div>
         <p class="invite-note" id="invite-note" hidden></p>
         <ul class="hero-facts">
           <li><strong>8</strong> <span data-en="slash commands">comandos</span></li>
-          <li><strong>PT · EN · ES</strong> <span data-en="command names">nomes de comando</span></li>
+          <li><strong data-en="7 days">7 dias</strong> <span data-en="free, everything unlocked">grátis, tudo liberado</span></li>
           <li><strong>0</strong> <span data-en="privileged intents">intents privilegiadas</span></li>
         </ul>
       </div>
@@ -139,7 +139,7 @@
             <span>Rivertown #27 · Northern Dunes (Dunas do Norte)</span>
             <span class="muted">🛡️ On my way: @Dente, @Vaskó</span>
           </div>
-          <code class="cmd">/base cadastrar · /raid</code>
+          <code class="cmd">/base add · /raid</code>
         </div>
       </article>
 
@@ -153,7 +153,7 @@
             <div class="dec green"><span class="bar" style="--v:.48"></span><b>12</b><i data-en="green">verde</i></div>
             <div class="dec gold"><span class="bar" style="--v:.2"></span><b>5</b><i data-en="gold">dourado</i></div>
           </div>
-          <code class="cmd">/organizar-raid</code>
+          <code class="cmd">/raid-plan</code>
         </div>
       </article>
 
@@ -168,7 +168,7 @@
             <li><span>@lina.rr</span><b>800.000</b></li>
             <li><span>@Vaskó</span><b>2.000</b></li>
           </ol>
-          <code class="cmd">/organizar-venda</code>
+          <code class="cmd">/sale-plan</code>
         </div>
       </article>
 
@@ -190,7 +190,7 @@
         <li>
           <span class="step-n">2</span>
           <h3 data-en="Set roles and channels">Ajuste cargos e canais</h3>
-          <p data-en="Run /setup set to tell the bot which role is officer, which role fights, and where conflicts, raids and sales go.">Rode /configurar definir para dizer qual cargo é oficial, qual cargo luta e para onde vão conflitos, raids e vendas.</p>
+          <p data-en="Run /setup set to tell the bot which role is officer, which role fights, and where conflicts, raids and sales go.">Rode /setup set para dizer qual cargo é oficial, qual cargo luta e para onde vão conflitos, raids e vendas.</p>
         </li>
         <li>
           <span class="step-n">3</span>
@@ -204,56 +204,69 @@
     <section class="plans" id="planos">
       <header class="section-head">
         <p class="eyebrow" data-en="Plans">Planos</p>
-        <h2 data-en="Free to start. Premium for clans that live in conflict.">Grátis para começar. Premium para clã que vive em conflito.</h2>
-        <p class="sub" data-en="The Premium plan isn't open yet. Everything is free while we test it; the split below is a preview and may change.">O plano Premium ainda não abriu. Enquanto testamos, tudo está liberado; a divisão abaixo é uma prévia e pode mudar.</p>
+        <h2 data-en="7 days with everything. Then you choose.">7 dias com tudo liberado. Depois, você escolhe.</h2>
+        <p class="sub" data-en="Every server starts with a 7-day free trial of the full bot. After that it moves to the Free plan, and Premium unlocks everything again.">Todo servidor começa com 7 dias grátis do bot completo. Depois disso ele passa para o plano Free, e o Premium libera tudo de novo.</p>
       </header>
+
+      <ol class="timeline" aria-label="Como funciona o teste">
+        <li class="t-on">
+          <span class="t-day" data-en="Day 1">Dia 1</span>
+          <b data-en="You invite the bot">Você convida o bot</b>
+          <span data-en="Everything unlocked, no card needed.">Tudo liberado, sem cartão.</span>
+        </li>
+        <li class="t-on">
+          <span class="t-day" data-en="Days 1 to 7">Dias 1 a 7</span>
+          <b data-en="Full trial">Teste completo</b>
+          <span data-en="Unlimited conflicts, screenshot posting and everything else.">Conflitos ilimitados, publicar pelo print e todo o resto.</span>
+        </li>
+        <li>
+          <span class="t-day" data-en="Day 8">Dia 8</span>
+          <b data-en="Free or Premium">Free ou Premium</b>
+          <span data-en="Free keeps the basics; Premium keeps everything.">O Free mantém o básico; o Premium mantém tudo.</span>
+        </li>
+      </ol>
 
       <div class="plan-grid">
         <div class="plan">
           <h3>Free</h3>
           <p class="price">R$ 0</p>
-          <p class="plan-for" data-en="For small clans getting organised.">Para clãs pequenos se organizando.</p>
+          <p class="plan-for" data-en="After the 7-day trial, for small clans.">Depois dos 7 dias de teste, para clãs pequenos.</p>
           <ul class="plan-list">
-            <li data-en="Conflict posts with sign-up and reserves">Posts de conflito com inscrição e reservas</li>
-            <li data-en="/conflict list and cancel">/conflict list e cancelar</li>
-            <li data-en="Base registry and /raid alerts">Cadastro de base e alertas de /raid</li>
-            <li data-en="Win / Loss / Draw and attendance">Win / Loss / Draw e presença</li>
-            <li class="limit" data-en="Up to <b>[X]</b> open conflicts at a time">Até <b>[X]</b> conflitos abertos por vez</li>
+            <li class="limit" data-en="Up to <b>3 open conflicts</b> at a time">Até <b>3 conflitos abertos</b> ao mesmo tempo</li>
+            <li class="limit" data-en="No posting from a screenshot (<code>/conflict from-image</code>)">Sem publicar pelo print (<code>/conflict from-image</code>)</li>
+            <li data-en="Sign-up, reserves and attendance">Inscrição, reservas e presença</li>
+            <li data-en="Raid alerts, raid plans and sales queue">Alertas de raid, organizar raid e fila de venda</li>
           </ul>
-          <a class="btn btn-ghost invite" href="#" data-en="Add for free">Adicionar grátis</a>
+          <a class="btn btn-ghost invite" href="#" data-en="Start the free trial">Começar o teste grátis</a>
         </div>
 
         <div class="plan premium">
-          <span class="ribbon" data-en="Coming soon">Em breve</span>
+          <span class="ribbon" data-en="Everything">Tudo liberado</span>
           <h3>Premium</h3>
           <p class="price"><span class="ph">R$ [preço]</span><small data-en="/month per server">/mês por servidor</small></p>
           <p class="plan-for" data-en="For clans that fight every round.">Para clãs que lutam toda rodada.</p>
           <ul class="plan-list">
-            <li data-en="Everything in Free, without the limits">Tudo do Free, sem limites</li>
-            <li data-en="Post from a game screenshot (OCR)">Publicar pelo print do jogo (OCR)</li>
-            <li data-en="Automatic defenses, districts included">Defesa automática, com distritos</li>
-            <li data-en="Raid planning with decoder totals">Organizar raid com soma de decoders</li>
-            <li data-en="Sales queue with sellers">Fila de venda com vendedores</li>
-            <li data-en="Period reports with profit per hour">Relatório do período com lucro por hora</li>
-            <li data-en="Priority support">Suporte prioritário</li>
+            <li data-en="<b>Unlimited</b> conflicts">Conflitos <b>ilimitados</b></li>
+            <li data-en="Post from a game screenshot (<code>/conflict from-image</code>)">Publicar pelo print do jogo (<code>/conflict from-image</code>)</li>
+            <li data-en="Everything in Free">Tudo do Free</li>
+            <li data-en="Same as the 7-day trial, without the end date">O mesmo dos 7 dias de teste, sem data para acabar</li>
           </ul>
-          <button class="btn" type="button" disabled data-en="Available soon">Disponível em breve</button>
+          <button class="btn" type="button" disabled data-en="Subscription coming soon">Assinatura em breve</button>
         </div>
       </div>
 
       <div class="compare-wrap">
-        <table class="compare">
-          <caption data-en="Feature by feature (preview)">Recurso por recurso (prévia)</caption>
-          <thead><tr><th scope="col" data-en="Feature">Recurso</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+        <table class="compare compare-3">
+          <caption data-en="Feature by feature">Recurso por recurso</caption>
+          <thead><tr><th scope="col" data-en="Feature">Recurso</th><th scope="col" data-en="Trial (7 days)">Teste (7 dias)</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
           <tbody>
-            <tr><th scope="row" data-en="Conflict sign-up and reserves">Inscrição e reservas em conflitos</th><td>✓</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Open conflicts at once">Conflitos abertos ao mesmo tempo</th><td class="ph">[X]</td><td data-en="unlimited">ilimitado</td></tr>
-            <tr><th scope="row" data-en="Raid alerts and bases">Alertas de raid e bases</th><td>✓</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Post from screenshot (OCR)">Publicar pelo print (OCR)</th><td>—</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Automatic defense">Defesa automática</th><td>—</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Raid plan with decoders">Organizar raid com decoders</th><td>—</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Sales queue">Fila de venda</th><td>—</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Reports and profit per hour">Relatórios e lucro por hora</th><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Open conflicts at once">Conflitos abertos ao mesmo tempo</th><td data-en="unlimited">ilimitado</td><td>3</td><td data-en="unlimited">ilimitado</td></tr>
+            <tr><th scope="row" data-en="Post from screenshot">Publicar pelo print</th><td>✓</td><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Sign-up, reserves, attendance">Inscrição, reservas, presença</th><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Automatic defense">Defesa automática</th><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Raid alerts and raid plans">Alertas e organização de raid</th><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Sales queue">Fila de venda</th><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Reports">Relatórios</th><td>✓</td><td>✓</td><td>✓</td></tr>
           </tbody>
         </table>
       </div>
@@ -279,11 +292,15 @@
       </details>
       <details>
         <summary data-en="What language are the commands in?">Em que idioma ficam os comandos?</summary>
-        <p data-en="English, with names translated for anyone using Discord in Portuguese or Spanish, like /organizar-raid and /organizar-venda.">Inglês, com nomes traduzidos para quem usa o Discord em português ou espanhol, como /organizar-raid e /organizar-venda.</p>
+        <p data-en="English: /conflict, /report, /my-matches, /base, /raid, /raid-plan, /sale-plan and /setup. Type / in Discord and they show up.">Em inglês: /conflict, /report, /my-matches, /base, /raid, /raid-plan, /sale-plan e /setup. Digite / no Discord que eles aparecem.</p>
       </details>
       <details>
-        <summary data-en="When does Premium open?">Quando abre o Premium?</summary>
-        <p data-en="Soon. Until then everything is free. Servers that join now will be told before anything changes.">Em breve. Até lá, tudo continua liberado. Servidores que entrarem agora serão avisados antes de qualquer mudança.</p>
+        <summary data-en="What happens after the 7 days?">O que acontece depois dos 7 dias?</summary>
+        <p data-en="The bot keeps working on the Free plan: up to 3 open conflicts at a time and no posting from screenshots. Nothing is deleted. Premium unlocks everything again.">O bot continua funcionando no plano Free: até 3 conflitos abertos ao mesmo tempo e sem publicar pelo print. Nada é apagado. O Premium libera tudo de novo.</p>
+      </details>
+      <details>
+        <summary data-en="Do I need a card for the trial?">Preciso de cartão para testar?</summary>
+        <p data-en="No. Invite the bot and the 7 days start on their own.">Não. Convide o bot e os 7 dias começam sozinhos.</p>
       </details>
     </section>
 

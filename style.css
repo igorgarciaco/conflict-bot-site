@@ -293,3 +293,16 @@ h2 { font: 900 clamp(38px, 5.4vw, 68px)/.95 var(--display); text-transform: uppe
   color: var(--sand-mute); font-size: 14px;
 }
 .foot a { color: var(--sand-dim); }
+
+/* ---------- trial timeline ---------- */
+.timeline { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.timeline li { display: flex; flex-direction: column; gap: 4px; padding: 22px 24px; background: var(--ink-2); position: relative; color: var(--sand-dim); font-size: 15px; }
+.timeline li + li { border-left: 1px solid var(--line); }
+.timeline b { color: var(--sand); font: 900 24px/1.05 var(--display); text-transform: uppercase; }
+.t-day { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sand-mute); }
+.timeline .t-on { background: linear-gradient(180deg, rgba(63, 207, 122, .10), transparent 70%), var(--ink-2); }
+.timeline .t-on .t-day { color: var(--green); }
+@media (max-width: 760px) { .timeline { grid-template-columns: 1fr; } .timeline li + li { border-left: 0; border-top: 1px solid var(--line); } }
+.plan-list code { font: 400 13px/1 var(--mono); color: var(--signal-2); }
+.compare-3 td { width: 15%; }
+.compare-3 td:nth-child(2) { color: var(--green); }
