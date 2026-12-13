@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conflict Bot · o quartel-general do seu clã no Rob Run</title>
+  <meta name="description" content="Bot de Discord para clãs de Rob Run: inscrições em conflitos, defesa automática, alertas de raid, soma de decoders e fila de vendas.">
+  <meta property="og:title" content="Conflict Bot · o quartel-general do seu clã no Rob Run">
+  <meta property="og:description" content="Inscrições em conflitos, defesa automática, alertas de raid, decoders e fila de vendas, direto no Discord.">
+  <meta name="theme-color" content="#16120e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a1f'/%3E%3Cpath d='M9 23 16 7l7 16-7-4z' fill='%2316120e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">Pular para o conteúdo</a>
+
+  <header class="top">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 23 16 7l7 16-7-4z"/></svg>
+      <span>Conflict Bot</span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#recursos" data-en="Features">Recursos</a>
+      <a href="#como" data-en="How it works">Como funciona</a>
+      <a href="#planos" data-en="Plans">Planos</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang" type="button" id="lang" aria-label="Mudar idioma / Change language">EN</button>
+      <a class="btn btn-sm invite" href="#" data-en="Add to Discord">Adicionar ao Discord</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> <span data-en="Discord bot for Rob Run clans">Bot de Discord para clãs de Rob Run</span></p>
+        <h1 data-en="Your clan's<br><em>war room</em><br>inside Discord.">O quartel-general<br>do seu clã,<br><em>dentro do Discord.</em></h1>
+        <p class="lead" data-en="Sign-ups for every conflict, defenses that schedule themselves, raid alerts with your base already filled in, decoder totals and a fair sales queue. Officers stop counting on their fingers.">Inscrição em cada conflito, defesas que se agendam sozinhas, alerta de raid com a sua base já preenchida, soma de decoders e fila de vendas justa. O oficial para de contar nos dedos.</p>
+        <div class="hero-cta">
+          <a class="btn invite" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6ZM8.3 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm7.4 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/></svg>
+            <span data-en="Add to my server">Adicionar ao meu servidor</span>
+          </a>
+          <a class="btn btn-ghost" href="#recursos" data-en="See what it does">Ver o que ele faz</a>
+        </div>
+        <p class="invite-note" id="invite-note" hidden></p>
+        <ul class="hero-facts">
+          <li><strong>8</strong> <span data-en="slash commands">comandos</span></li>
+          <li><strong>PT · EN · ES</strong> <span data-en="command names">nomes de comando</span></li>
+          <li><strong>0</strong> <span data-en="privileged intents">intents privilegiadas</span></li>
+        </ul>
+      </div>
+
+      <!-- Mock of the conflict post -->
+      <figure class="hero-mock" aria-label="Exemplo de post de conflito no Discord">
+        <div class="dc-msg">
+          <div class="dc-avatar bot"></div>
+          <div class="dc-body">
+            <div class="dc-head"><b>Conflict Bot</b><span class="dc-tag">APP</span><span class="dc-time" data-en="Today at 17:02">Hoje às 17:02</span></div>
+            <div class="embed attack">
+              <div class="embed-kicker">Small Business | Looty Bay</div>
+              <div class="embed-title">Convenience Store: West</div>
+              <div class="embed-type"><span class="pill red" data-en="Attack on">Ataque em</span> <b>[KRV] Kraven</b></div>
+              <div class="embed-grid">
+                <div><span class="k" data-en="Format">Formato</span><span>3v3</span></div>
+                <div><span class="k" data-en="Time">Horário</span><span id="mock-time">17:30</span></div>
+                <div class="span2"><span class="k">Battle starts in</span><span class="mono" id="countdown">27:41</span></div>
+              </div>
+              <div class="roster">
+                <div class="k" data-en="Starters 3/3">Titulares 3/3</div>
+                <ol><li>@Vaskó</li><li>@lina.rr</li><li>@Dente</li></ol>
+                <div class="k" data-en="Reserves 1/2">Reservas 1/2</div>
+                <ol><li>@Tchelo</li></ol>
+              </div>
+            </div>
+            <div class="dc-buttons">
+              <span class="dbtn blue">✋ Sign up</span><span class="dbtn grey">Leave</span>
+            </div>
+            <div class="dc-buttons"><span class="dbtn grey">🔧 End conflict (officers)</span></div>
+          </div>
+        </div>
+        <figcaption class="stamp" data-en="real layout, made-up names">layout real, nomes inventados</figcaption>
+      </figure>
+    </section>
+
+    <!-- ROUND TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>01:30</span><span>05:30</span><span>09:30</span><span>13:30</span><span>17:30</span><span>21:30</span><span class="hot">DISTRICT 23:00</span>
+        <span>01:30</span><span>05:30</span><span>09:30</span><span>13:30</span><span>17:30</span><span>21:30</span><span class="hot">DISTRICT 23:00</span>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features" id="recursos">
+      <header class="section-head">
+        <p class="eyebrow" data-en="What it does">O que ele faz</p>
+        <h2 data-en="Five jobs officers used to do by hand.">Cinco tarefas que o oficial fazia na mão.</h2>
+      </header>
+
+      <article class="feature">
+        <div class="feature-no">01</div>
+        <div class="feature-copy">
+          <h3 data-en="Conflicts with a real roster">Conflitos com escalação de verdade</h3>
+          <p data-en="The officer posts the conflict and members click to join. Order of sign-up decides who starts and who is reserve; when a starter leaves, the first reserve moves up and gets pinged. Sign-ups close by themselves at fight time, and the time shows in each member's own time zone.">O oficial publica o conflito e os membros clicam para entrar. A ordem de inscrição decide quem é titular e quem é reserva; se um titular sai, o primeiro reserva sobe e é mencionado. As inscrições fecham sozinhas no horário, e o horário aparece no fuso de cada membro.</p>
+          <ul class="ticks">
+            <li data-en="3v3, 6v6 or 12v12 with configurable reserves">3v3, 6v6 ou 12v12 com reservas configuráveis</li>
+            <li data-en="Only the Fighter role can sign up (optional)">Só o cargo Fighter se inscreve (opcional)</li>
+            <li data-en="Post straight from a screenshot of the game's CONFLICTS screen">Publica direto do print da tela CONFLICTS do jogo</li>
+          </ul>
+          <code class="cmd">/conflict create · /conflict from-image</code>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-no">02</div>
+        <div class="feature-copy">
+          <h3 data-en="Defenses that schedule themselves">Defesas que se agendam sozinhas</h3>
+          <p data-en="Won an attack? The bot creates the protection of that same place, against the same clan, for the next conflict round, and posts it 30 minutes before. Districts like Dustbowl get theirs the next day at 23:00. Every defense you win creates the next one.">Venceu um ataque? O bot cria a proteção do mesmo local, contra o mesmo clã, na próxima rodada, e publica 30 minutos antes. Distritos como Dustbowl ganham a defesa no dia seguinte às 23:00. Cada defesa vencida gera a seguinte.</p>
+          <div class="chain" aria-hidden="true">
+            <span class="node red">⚔️ 13:30</span><span class="arrow"></span><span class="node blue">🛡️ 17:30</span><span class="arrow"></span><span class="node blue">🛡️ 21:30</span><span class="arrow"></span><span class="node blue">🛡️ 01:30</span>
+          </div>
+          <code class="cmd">🏆 Win → 🛡️</code>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-no">03</div>
+        <div class="feature-copy">
+          <h3 data-en="Raid alerts in one command">Alerta de raid em um comando</h3>
+          <p data-en="Each member registers their base once (area, settlement and region on the desert map). When they're being raided, a single /raid posts the alert in #raids with the base filled in and pings the defenders role. Helpers click “On my way”.">Cada membro cadastra a base uma vez (área, assentamento e região no mapa do deserto). Quando está sendo raidado, um /raid só publica o alerta no #raids com a base preenchida e pinga o cargo de defensores. Quem vai ajudar clica em “On my way”.</p>
+          <div class="mini-embed raid">
+            <b>🚨 @lina.rr <span data-en="is being raided">está sendo raidada</span></b>
+            <span>Rivertown #27 · Northern Dunes (Dunas do Norte)</span>
+            <span class="muted">🛡️ On my way: @Dente, @Vaskó</span>
+          </div>
+          <code class="cmd">/base cadastrar · /raid</code>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-no">04</div>
+        <div class="feature-copy">
+          <h3 data-en="Decoder totals for clan raids">Soma de decoders para raid do clã</h3>
+          <p data-en="Plan a raid on a settlement and members fill in how many purple, green and gold decoders they bring. The post keeps a live total of each colour, so you know before leaving if it's enough.">Organize um raid num assentamento e cada membro informa quantos decoders roxos, verdes e dourados leva. O post mostra o total de cada cor ao vivo, então você sabe antes de sair se dá.</p>
+          <div class="decoders" aria-label="Total de decoders">
+            <div class="dec purple"><span class="bar" style="--v:.72"></span><b>18</b><i data-en="purple">roxo</i></div>
+            <div class="dec green"><span class="bar" style="--v:.48"></span><b>12</b><i data-en="green">verde</i></div>
+            <div class="dec gold"><span class="bar" style="--v:.2"></span><b>5</b><i data-en="gold">dourado</i></div>
+          </div>
+          <code class="cmd">/organizar-raid</code>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-no">05</div>
+        <div class="feature-copy">
+          <h3 data-en="A sales queue nobody argues about">Fila de venda sem discussão</h3>
+          <p data-en="Everyone types what they have to sell (1.5m, 2k, 3kk all work). The queue goes from biggest to smallest, the sellers mark “Sold, next” and the bot pings whoever is up. Remaining and sold totals stay on the post.">Cada um digita quanto tem para vender (1,5m, 2k, 3kk, tudo funciona). A fila vai do maior para o menor, o vendedor marca “Sold, next” e o bot chama o próximo. O total que falta e o já vendido ficam no post.</p>
+          <ol class="queue">
+            <li class="done"><span>@Tchelo</span><b>3.000.000</b></li>
+            <li class="now"><span>▶️ @Dente</span><b>1.500.000</b></li>
+            <li><span>@lina.rr</span><b>800.000</b></li>
+            <li><span>@Vaskó</span><b>2.000</b></li>
+          </ol>
+          <code class="cmd">/organizar-venda</code>
+        </div>
+      </article>
+
+      <p class="also"><b data-en="And also:">E ainda:</b> <span data-en="attendance with Win / Loss / Draw / Claim lost buttons, an undo for mistakes, /my-matches, and a period report with who played and the profit per hour of the places you hold.">presença com botões Win / Loss / Draw / Claim lost, desfazer quando alguém clica errado, /my-matches e relatório do período com quem jogou e o lucro por hora dos locais que vocês seguram.</span></p>
+    </section>
+
+    <!-- HOW -->
+    <section class="how" id="como">
+      <header class="section-head">
+        <p class="eyebrow" data-en="How it works">Como funciona</p>
+        <h2 data-en="Ready in three minutes.">Pronto em três minutos.</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3 data-en="Invite">Convide</h3>
+          <p data-en="Click “Add to Discord”, pick your clan's server and confirm. You need the Manage Server permission.">Clique em “Adicionar ao Discord”, escolha o servidor do clã e confirme. Você precisa da permissão Gerenciar Servidor.</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3 data-en="Set roles and channels">Ajuste cargos e canais</h3>
+          <p data-en="Run /setup set to tell the bot which role is officer, which role fights, and where conflicts, raids and sales go.">Rode /configurar definir para dizer qual cargo é oficial, qual cargo luta e para onde vão conflitos, raids e vendas.</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3 data-en="Post the first conflict">Publique o primeiro conflito</h3>
+          <p data-en="Type /conflict create or send the game screenshot. The clan does the rest by clicking.">Digite /conflict create ou mande o print do jogo. O clã faz o resto clicando.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PLANS -->
+    <section class="plans" id="planos">
+      <header class="section-head">
+        <p class="eyebrow" data-en="Plans">Planos</p>
+        <h2 data-en="Free to start. Premium for clans that live in conflict.">Grátis para começar. Premium para clã que vive em conflito.</h2>
+        <p class="sub" data-en="The Premium plan isn't open yet. Everything is free while we test it; the split below is a preview and may change.">O plano Premium ainda não abriu. Enquanto testamos, tudo está liberado; a divisão abaixo é uma prévia e pode mudar.</p>
+      </header>
+
+      <div class="plan-grid">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">R$ 0</p>
+          <p class="plan-for" data-en="For small clans getting organised.">Para clãs pequenos se organizando.</p>
+          <ul class="plan-list">
+            <li data-en="Conflict posts with sign-up and reserves">Posts de conflito com inscrição e reservas</li>
+            <li data-en="/conflict list and cancel">/conflict list e cancelar</li>
+            <li data-en="Base registry and /raid alerts">Cadastro de base e alertas de /raid</li>
+            <li data-en="Win / Loss / Draw and attendance">Win / Loss / Draw e presença</li>
+            <li class="limit" data-en="Up to <b>[X]</b> open conflicts at a time">Até <b>[X]</b> conflitos abertos por vez</li>
+          </ul>
+          <a class="btn btn-ghost invite" href="#" data-en="Add for free">Adicionar grátis</a>
+        </div>
+
+        <div class="plan premium">
+          <span class="ribbon" data-en="Coming soon">Em breve</span>
+          <h3>Premium</h3>
+          <p class="price"><span class="ph">R$ [preço]</span><small data-en="/month per server">/mês por servidor</small></p>
+          <p class="plan-for" data-en="For clans that fight every round.">Para clãs que lutam toda rodada.</p>
+          <ul class="plan-list">
+            <li data-en="Everything in Free, without the limits">Tudo do Free, sem limites</li>
+            <li data-en="Post from a game screenshot (OCR)">Publicar pelo print do jogo (OCR)</li>
+            <li data-en="Automatic defenses, districts included">Defesa automática, com distritos</li>
+            <li data-en="Raid planning with decoder totals">Organizar raid com soma de decoders</li>
+            <li data-en="Sales queue with sellers">Fila de venda com vendedores</li>
+            <li data-en="Period reports with profit per hour">Relatório do período com lucro por hora</li>
+            <li data-en="Priority support">Suporte prioritário</li>
+          </ul>
+          <button class="btn" type="button" disabled data-en="Available soon">Disponível em breve</button>
+        </div>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare">
+          <caption data-en="Feature by feature (preview)">Recurso por recurso (prévia)</caption>
+          <thead><tr><th scope="col" data-en="Feature">Recurso</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-en="Conflict sign-up and reserves">Inscrição e reservas em conflitos</th><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Open conflicts at once">Conflitos abertos ao mesmo tempo</th><td class="ph">[X]</td><td data-en="unlimited">ilimitado</td></tr>
+            <tr><th scope="row" data-en="Raid alerts and bases">Alertas de raid e bases</th><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Post from screenshot (OCR)">Publicar pelo print (OCR)</th><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Automatic defense">Defesa automática</th><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Raid plan with decoders">Organizar raid com decoders</th><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Sales queue">Fila de venda</th><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Reports and profit per hour">Relatórios e lucro por hora</th><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <header class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 data-en="Before you invite.">Antes de convidar.</h2>
+      </header>
+      <details>
+        <summary data-en="What permissions does the bot ask for?">Que permissões o bot pede?</summary>
+        <p data-en="View Channels, Send Messages, Embed Links, Add Reactions, Read Message History and Manage Messages (to remove reactions from people without the Fighter role). No administrator, no privileged intents.">Ver canais, Enviar mensagens, Inserir links, Adicionar reações, Ler histórico e Gerenciar mensagens (para tirar a reação de quem não tem o cargo Fighter). Nada de administrador, nenhuma intent privilegiada.</p>
+      </details>
+      <details>
+        <summary data-en="Does it read our messages?">Ele lê as mensagens do servidor?</summary>
+        <p data-en="No. It only reacts to its own commands, buttons and posts. It stores the conflicts, sign-ups, bases and sales your clan creates, nothing else.">Não. Ele só responde aos próprios comandos, botões e posts. Guarda os conflitos, inscrições, bases e vendas que o clã cria, e mais nada.</p>
+      </details>
+      <details>
+        <summary data-en="Is it official?">É oficial do jogo?</summary>
+        <p data-en="No. It's a fan-made tool, built by players for clans. It has no link to the game's developers.">Não. É uma ferramenta feita por jogadores para clãs, sem ligação com os desenvolvedores do jogo.</p>
+      </details>
+      <details>
+        <summary data-en="What language are the commands in?">Em que idioma ficam os comandos?</summary>
+        <p data-en="English, with names translated for anyone using Discord in Portuguese or Spanish, like /organizar-raid and /organizar-venda.">Inglês, com nomes traduzidos para quem usa o Discord em português ou espanhol, como /organizar-raid e /organizar-venda.</p>
+      </details>
+      <details>
+        <summary data-en="When does Premium open?">Quando abre o Premium?</summary>
+        <p data-en="Soon. Until then everything is free. Servers that join now will be told before anything changes.">Em breve. Até lá, tudo continua liberado. Servidores que entrarem agora serão avisados antes de qualquer mudança.</p>
+      </details>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <h2 data-en="Next round starts in <span id='next-round'>--:--</span>.">A próxima rodada começa em <span id="next-round">--:--</span>.</h2>
+      <p data-en="Get the clan signed up before it does.">Deixe o clã inscrito antes disso.</p>
+      <a class="btn invite" href="#" data-en="Add Conflict Bot">Adicionar o Conflict Bot</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year">2026</span> Conflict Bot</span>
+    <span data-en="Fan-made. Not affiliated with Rob Run or Discord.">Feito por fãs. Sem vínculo com o Rob Run ou o Discord.</span>
+    <a class="support" href="#" hidden data-en="Support server">Servidor de suporte</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
