@@ -250,7 +250,8 @@
             <li data-en="Everything in Free">Tudo do Free</li>
             <li data-en="Same as the 7-day trial, without the end date">O mesmo dos 7 dias de teste, sem data para acabar</li>
           </ul>
-          <button class="btn" type="button" disabled data-en="Subscription coming soon">Assinatura em breve</button>
+          <p class="plan-how" data-en="You subscribe from your own server: type <code>/plan</code> and click <b>Subscribe to Premium</b>. Premium turns on by itself a few minutes after paying.">Você assina pelo próprio servidor: digite <code>/plano</code> e clique em <b>Subscribe to Premium</b>. O Premium liga sozinho poucos minutos depois do pagamento.</p>
+          <a class="btn btn-white invite" href="#" data-en="Add the bot and subscribe">Adicionar o bot e assinar</a>
         </div>
       </div>
 
@@ -300,6 +301,14 @@
       <details>
         <summary data-en="Do I need a card for the trial?">Preciso de cartão para testar?</summary>
         <p data-en="No. Invite the bot and the 7 days start on their own.">Não. Convide o bot e os 7 dias começam sozinhos.</p>
+      </details>
+      <details id="assinar">
+        <summary data-en="How do I subscribe to Premium?">Como assino o Premium?</summary>
+        <p data-en="Premium is per server, so you pay from inside the server: add the bot, type <code>/plan</code> and click <b>Subscribe to Premium</b>. The payment page already knows which server it is for. Pay by card through Stripe and Premium turns on by itself within a few minutes, with a message in the server.">O Premium é por servidor, então o pagamento sai de dentro do servidor: adicione o bot, digite <code>/plano</code> e clique em <b>Subscribe to Premium</b>. A página de pagamento já sabe para qual servidor é. Pague com cartão pelo Stripe e o Premium liga sozinho em poucos minutos, com um aviso no servidor.</p>
+      </details>
+      <details>
+        <summary data-en="How do I cancel?">Como cancelo?</summary>
+        <p data-en="Whenever you want, in <b>Manage subscription</b> under <code>/plan</code><span class='portal-wrap' hidden> or <a class='portal' href='#' target='_blank' rel='noopener'>here</a> with the email you paid with</span>. Premium stays until the end of the month you already paid, then the server goes back to Free. Nothing is deleted.">Quando quiser, em <b>Manage subscription</b> no <code>/plano</code><span class="portal-wrap" hidden> ou <a class="portal" href="#" target="_blank" rel="noopener">aqui</a> com o e-mail usado no pagamento</span>. O Premium continua até o fim do mês já pago e depois o servidor volta para o Free. Nada é apagado.</p>
       </details>
     </section>
 

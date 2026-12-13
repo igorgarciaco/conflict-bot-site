@@ -30,6 +30,14 @@
     }
   });
 
+  // Re-applied after each language switch, since it lives inside translated text.
+  function showPortal() {
+    if (!/^https:\/\/billing\.stripe\.com\//.test(String(cfg.portalUrl || ''))) return;
+    document.querySelectorAll('.portal').forEach((a) => { a.href = cfg.portalUrl; });
+    document.querySelectorAll('.portal-wrap').forEach((w) => { w.hidden = false; });
+  }
+  showPortal();
+
   if (cfg.supportUrl) {
     const s = document.querySelector('.support');
     s.href = cfg.supportUrl;
@@ -48,6 +56,7 @@
     document.title = titles[lang];
     btn.textContent = lang === 'en' ? 'PT' : 'EN';
     note.innerHTML = noteText[lang];
+    showPortal();
     try { localStorage.setItem('lang', lang); } catch {}
     tick();
   }

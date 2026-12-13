@@ -210,6 +210,8 @@ h2 { font-weight: 900; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.12; l
 .premium { background: var(--hero); color: var(--white); background-image: radial-gradient(80% 80% at 100% 0%, rgba(235, 69, 158, .45), transparent 60%); }
 .premium .plan-for, .premium .price small { color: rgba(255, 255, 255, .8); }
 .premium .plan-list code { color: var(--yellow); }
+.plan-how { margin: -16px 0 24px; font-size: 15px; color: rgba(255, 255, 255, .85); }
+.plan-how code { font: 500 13px/1 var(--mono); color: var(--yellow); }
 .premium .btn[disabled] { background: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .75); }
 .ribbon { position: absolute; top: 28px; right: 28px; font: 700 12px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text); background: var(--yellow); padding: 8px 12px; border-radius: 40px; }
 .compare-wrap { overflow-x: auto; margin-top: 48px; }
