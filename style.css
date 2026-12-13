@@ -253,3 +253,13 @@ h2 { font-weight: 900; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.12; l
 .foot-col a:hover { text-decoration: underline; }
 .foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; font-size: 14px; color: #b5bac1; }
 .foot-bottom .brand { color: var(--white); }
+
+/* ---------- raid plan break power ---------- */
+.breakers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.breakers li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 12px; background: var(--off-white); font-size: 15px; font-weight: 500; }
+.breakers .mix { font: 500 13px/1 var(--mono); color: var(--text-2); }
+.breakers b { font-weight: 800; color: var(--text); min-width: 56px; text-align: right; }
+.break-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 12px; background: #e8eafd; color: var(--blurple); font-weight: 700; }
+.break-total b { font-weight: 900; font-size: 24px; letter-spacing: -.02em; }
+@media (max-width: 480px) { .breakers li { grid-template-columns: 1fr auto; } .breakers .mix { grid-column: 1 / -1; grid-row: 2; } }
+.decoders .dec { height: 130px; } .decoders .dec i { font-size: 13px; line-height: 1.3; }
