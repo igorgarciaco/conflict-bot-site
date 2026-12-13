@@ -2,7 +2,7 @@
 // Discord Developer Portal > General Information > Application ID
 // (é o mesmo valor de DISCORD_CLIENT_ID no .env do bot; não é segredo).
 window.SITE_CONFIG = {
-  clientId: 'COLE_AQUI_O_APPLICATION_ID',
+  clientId: '1579641677344153793',
   // View Channels, Send Messages, Embed Links, Add Reactions,
   // Read Message History e Manage Messages (as mesmas do README).
   permissions: '93248',
