@@ -16,6 +16,10 @@ https://discord.com/oauth2/authorize?client_id=SEU_ID&permissions=93248&scope=bo
 
 `93248` = Ver canais, Enviar mensagens, Inserir links, Adicionar reações, Ler histórico e Gerenciar mensagens (as mesmas permissões do README do bot). `supportUrl` em `config.js` é opcional: com um convite do servidor de suporte, aparece um link no rodapé.
 
+### Assinatura do Premium
+
+O card do Premium tem um campo para o **ID do servidor** e o botão **Assinar Premium**. Ele abre o `paymentLink` de `config.js` (o Payment Link do Stripe, o mesmo `STRIPE_PAYMENT_LINK` do bot) com `?client_reference_id=<ID do servidor>`. O bot lê esse ID no pagamento concluído e liga o Premium daquele servidor sozinho. O campo aceita o ID ou o link de qualquer canal do servidor. Ao sair do modo de teste do Stripe, troque o `paymentLink` pelo link de produção. `portalUrl` (opcional) mostra no FAQ o link para cancelar.
+
 ## Ver localmente
 
 Basta abrir `index.html` no navegador.

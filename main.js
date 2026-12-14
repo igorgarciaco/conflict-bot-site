@@ -16,19 +16,25 @@
     pt: 'Convite ainda não configurado: coloque o Application ID do bot em <code>config.js</code>.',
     en: 'Invite not set up yet: put the bot\'s Application ID in <code>config.js</code>.',
   };
-  document.querySelectorAll('.invite').forEach((a) => {
-    if (inviteUrl) {
-      a.href = inviteUrl;
-      a.target = '_blank';
-      a.rel = 'noopener';
-    } else {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        note.hidden = false;
-        note.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
-  });
+  // Also re-applied after each language switch, since some invite links live inside translated text.
+  function applyInvite() {
+    document.querySelectorAll('.invite').forEach((a) => {
+      if (a.dataset.ready) return;
+      a.dataset.ready = '1';
+      if (inviteUrl) {
+        a.href = inviteUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      } else {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          note.hidden = false;
+          note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    });
+  }
+  applyInvite();
 
   // Re-applied after each language switch, since it lives inside translated text.
   function showPortal() {
@@ -37,6 +43,44 @@
     document.querySelectorAll('.portal-wrap').forEach((w) => { w.hidden = false; });
   }
   showPortal();
+
+  // ---------- subscribe (Stripe payment link with the server id) ----------
+  // The bot reads client_reference_id from the finished checkout and turns Premium on for that server.
+  const payLink = /^https:\/\/buy\.stripe\.com\//.test(String(cfg.paymentLink || '')) ? cfg.paymentLink : null;
+  const form = document.getElementById('subscribe');
+  const field = document.getElementById('server-id');
+  const errorBox = document.getElementById('server-error');
+  const errors = {
+    pt: { empty: 'Cole o ID do servidor.', bad: 'Isso não parece um ID de servidor: são só números, com 17 a 20 dígitos.', off: 'A assinatura ainda não está disponível.' },
+    en: { empty: 'Paste the server ID.', bad: 'That doesn\'t look like a server ID: only digits, 17 to 20 of them.', off: 'Subscriptions are not available yet.' },
+  };
+  /** Server id from what was pasted: the id itself, or a discord.com/channels/<server>/<channel> link. */
+  function serverIdFrom(text) {
+    const t = String(text || '').trim();
+    const link = t.match(/discord(?:app)?\.com\/channels\/(\d{17,20})/);
+    if (link) return link[1];
+    const digits = t.replace(/[\s-]/g, '');
+    return /^\d{17,20}$/.test(digits) ? digits : null;
+  }
+  let errorKey = null;
+  function showError(key) {
+    errorKey = key;
+    errorBox.hidden = !key;
+    errorBox.textContent = key ? errors[document.documentElement.lang === 'en' ? 'en' : 'pt'][key] : '';
+    field.setAttribute('aria-invalid', key && key !== 'off' ? 'true' : 'false');
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!payLink) return showError('off');
+    if (!field.value.trim()) { showError('empty'); return field.focus(); }
+    const id = serverIdFrom(field.value);
+    if (!id) { showError('bad'); return field.focus(); }
+    showError(null);
+    const url = new URL(payLink);
+    url.searchParams.set('client_reference_id', id);
+    window.location.href = url.toString();
+  });
+  field.addEventListener('input', () => { if (errorKey) showError(null); });
 
   if (cfg.supportUrl) {
     const s = document.querySelector('.support');
@@ -57,6 +101,8 @@
     btn.textContent = lang === 'en' ? 'PT' : 'EN';
     note.innerHTML = noteText[lang];
     showPortal();
+    applyInvite();
+    if (errorKey) showError(errorKey);
     try { localStorage.setItem('lang', lang); } catch {}
     tick();
   }

@@ -227,7 +227,7 @@
         <li>
           <span class="t-day" data-en="Day 8">Dia 8</span>
           <b data-en="Free or Premium">Free ou Premium</b>
-          <span data-en="Free keeps the basics; Premium keeps everything.">O Free mantém o básico; o Premium mantém tudo.</span>
+          <span data-en="Free keeps conflicts; Premium keeps everything.">O Free mantém os conflitos; o Premium mantém tudo.</span>
         </li>
       </ol>
 
@@ -239,8 +239,8 @@
           <ul class="plan-list">
             <li class="limit" data-en="Up to <b>3 open conflicts</b> at a time">Até <b>3 conflitos abertos</b> ao mesmo tempo</li>
             <li class="limit" data-en="No posting from a screenshot (<code>/conflict from-image</code>)">Sem publicar pelo print (<code>/conflict from-image</code>)</li>
-            <li data-en="Sign-up, reserves and attendance">Inscrição, reservas e presença</li>
-            <li data-en="Raid alerts, raid plans and sales queue">Alertas de raid, organizar raid e fila de venda</li>
+            <li data-en="Sign-up, reserves, attendance and reports">Inscrição, reservas, presença e relatórios</li>
+            <li class="limit" data-en="No raid alerts, raid plans or sales queue">Sem alertas de raid, organizar raid e fila de venda</li>
           </ul>
           <a class="btn btn-ghost invite" href="#" data-en="Start the free trial">Começar o teste grátis</a>
         </div>
@@ -253,11 +253,27 @@
           <ul class="plan-list">
             <li data-en="<b>Unlimited</b> conflicts">Conflitos <b>ilimitados</b></li>
             <li data-en="Post from a game screenshot (<code>/conflict from-image</code>)">Publicar pelo print do jogo (<code>/conflict from-image</code>)</li>
-            <li data-en="Everything in Free">Tudo do Free</li>
+            <li data-en="Raid alerts, raid plans and sales queue">Alertas de raid, organizar raid e fila de venda</li>
             <li data-en="Same as the 7-day trial, without the end date">O mesmo dos 7 dias de teste, sem data para acabar</li>
           </ul>
-          <p class="plan-how" data-en="You subscribe from your own server: type <code>/plan</code> and click <b>Subscribe to Premium</b>. Premium turns on by itself a few minutes after paying.">Você assina pelo próprio servidor: digite <code>/plano</code> e clique em <b>Subscribe to Premium</b>. O Premium liga sozinho poucos minutos depois do pagamento.</p>
-          <a class="btn btn-white invite" href="#" data-en="Add the bot and subscribe">Adicionar o bot e assinar</a>
+          <form class="subscribe" id="subscribe" novalidate>
+            <label for="server-id" data-en="Your server ID">ID do seu servidor</label>
+            <div class="subscribe-row">
+              <input id="server-id" name="server" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+                     placeholder="123456789012345678" aria-describedby="server-error">
+              <button class="btn btn-white" type="submit" data-en="Subscribe to Premium">Assinar Premium</button>
+            </div>
+            <p class="subscribe-error" id="server-error" role="alert" hidden></p>
+            <details class="subscribe-help">
+              <summary data-en="How do I get the server ID?">Como pego o ID do servidor?</summary>
+              <ol>
+                <li data-en="In Discord, open <b>User Settings &gt; Advanced</b> and turn on <b>Developer Mode</b>.">No Discord, abra <b>Configurações de usuário &gt; Avançado</b> e ative o <b>Modo desenvolvedor</b>.</li>
+                <li data-en="Right-click the server icon (on mobile, hold it) and pick <b>Copy Server ID</b>.">Clique com o botão direito no ícone do servidor (no celular, segure) e escolha <b>Copiar ID do servidor</b>.</li>
+                <li data-en="Paste it above. A link to any channel of the server works too.">Cole aqui em cima. O link de qualquer canal do servidor também serve.</li>
+              </ol>
+            </details>
+          </form>
+          <p class="plan-how" data-en="Premium turns on by itself a few minutes after paying, with a message in the server. You can pay before adding the bot. Don't have it yet? <a class='invite' href='#'>Add to Discord</a>.">O Premium liga sozinho poucos minutos depois do pagamento, com um aviso no servidor. Dá para pagar antes de adicionar o bot. Ainda não tem? <a class="invite" href="#">Adicionar ao Discord</a>.</p>
         </div>
       </div>
 
@@ -270,8 +286,8 @@
             <tr><th scope="row" data-en="Post from screenshot">Publicar pelo print</th><td>✓</td><td>—</td><td>✓</td></tr>
             <tr><th scope="row" data-en="Sign-up, reserves, attendance">Inscrição, reservas, presença</th><td>✓</td><td>✓</td><td>✓</td></tr>
             <tr><th scope="row" data-en="Automatic defense">Defesa automática</th><td>✓</td><td>✓</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Raid alerts and raid plans">Alertas e organização de raid</th><td>✓</td><td>✓</td><td>✓</td></tr>
-            <tr><th scope="row" data-en="Sales queue">Fila de venda</th><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Raid alerts and raid plans">Alertas e organização de raid</th><td>✓</td><td>—</td><td>✓</td></tr>
+            <tr><th scope="row" data-en="Sales queue">Fila de venda</th><td>✓</td><td>—</td><td>✓</td></tr>
             <tr><th scope="row" data-en="Reports">Relatórios</th><td>✓</td><td>✓</td><td>✓</td></tr>
           </tbody>
         </table>
@@ -302,7 +318,7 @@
       </details>
       <details>
         <summary data-en="What happens after the 7 days?">O que acontece depois dos 7 dias?</summary>
-        <p data-en="The bot keeps working on the Free plan: up to 3 open conflicts at a time and no posting from screenshots. Nothing is deleted. Premium unlocks everything again.">O bot continua funcionando no plano Free: até 3 conflitos abertos ao mesmo tempo e sem publicar pelo print. Nada é apagado. O Premium libera tudo de novo.</p>
+        <p data-en="The bot keeps working on the Free plan for conflicts: up to 3 open at a time and no posting from screenshots. Raid alerts, raid plans and the sales queue need Premium. Nothing is deleted. Premium unlocks everything again.">O bot continua funcionando no plano Free para conflitos: até 3 abertos ao mesmo tempo e sem publicar pelo print. Alertas de raid, organizar raid e fila de venda ficam no Premium. Nada é apagado. O Premium libera tudo de novo.</p>
       </details>
       <details>
         <summary data-en="Do I need a card for the trial?">Preciso de cartão para testar?</summary>
@@ -310,7 +326,7 @@
       </details>
       <details id="assinar">
         <summary data-en="How do I subscribe to Premium?">Como assino o Premium?</summary>
-        <p data-en="Premium is per server, so you pay from inside the server: add the bot, type <code>/plan</code> and click <b>Subscribe to Premium</b>. The payment page already knows which server it is for. Pay by card through Stripe and Premium turns on by itself within a few minutes, with a message in the server.">O Premium é por servidor, então o pagamento sai de dentro do servidor: adicione o bot, digite <code>/plano</code> e clique em <b>Subscribe to Premium</b>. A página de pagamento já sabe para qual servidor é. Pague com cartão pelo Stripe e o Premium liga sozinho em poucos minutos, com um aviso no servidor.</p>
+        <p data-en="Premium is per server. In <a href='#planos'>Plans</a>, paste your server ID and click <b>Subscribe to Premium</b>; inside Discord, <code>/plan</code> has the same button with the ID already filled in. Pay by card through Stripe and Premium turns on by itself within a few minutes, with a message in the server.">O Premium é por servidor. Em <a href="#planos">Planos</a>, cole o ID do seu servidor e clique em <b>Assinar Premium</b>; dentro do Discord, o <code>/plano</code> tem o mesmo botão com o ID já preenchido. Pague com cartão pelo Stripe e o Premium liga sozinho em poucos minutos, com um aviso no servidor.</p>
       </details>
       <details>
         <summary data-en="How do I cancel?">Como cancelo?</summary>

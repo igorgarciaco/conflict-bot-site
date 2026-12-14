@@ -210,7 +210,18 @@ h2 { font-weight: 900; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.12; l
 .premium { background: var(--hero); color: var(--white); background-image: radial-gradient(80% 80% at 100% 0%, rgba(235, 69, 158, .45), transparent 60%); }
 .premium .plan-for, .premium .price small { color: rgba(255, 255, 255, .8); }
 .premium .plan-list code { color: var(--yellow); }
-.plan-how { margin: -16px 0 24px; font-size: 15px; color: rgba(255, 255, 255, .85); }
+.plan-how { margin: 16px 0 0; font-size: 15px; color: rgba(255, 255, 255, .85); }
+.plan-how a { color: var(--white); font-weight: 700; }
+.subscribe label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 15px; }
+.subscribe-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.subscribe input { flex: 1 1 200px; min-width: 0; padding: 14px 18px; border: 2px solid transparent; border-radius: 28px; font: 500 16px/1.2 var(--mono); color: var(--text); background: var(--white); }
+.subscribe input:focus { outline: none; border-color: var(--yellow); }
+.subscribe input[aria-invalid="true"] { border-color: #ffb3b5; }
+.subscribe .btn { flex: 0 0 auto; }
+.subscribe-error { margin: 10px 0 0; padding: 8px 14px; border-radius: 12px; background: rgba(242, 63, 67, .9); color: var(--white); font-size: 14px; }
+.subscribe-help { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .85); }
+.subscribe-help summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.subscribe-help ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
 .plan-how code { font: 500 13px/1 var(--mono); color: var(--yellow); }
 .premium .btn[disabled] { background: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .75); }
 .ribbon { position: absolute; top: 28px; right: 28px; font: 700 12px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text); background: var(--yellow); padding: 8px 12px; border-radius: 40px; }
