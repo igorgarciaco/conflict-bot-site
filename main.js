@@ -44,6 +44,24 @@
   }
   showPortal();
 
+  // ---------- streamer referral (?ref=CODE), kept for 30 days in this browser ----------
+  const REF_KEY = 'ref';
+  const REF_DAYS = 30;
+  const REF_CODE = /^[A-Za-z0-9-]{2,30}$/;
+  try {
+    const fromUrl = new URLSearchParams(location.search).get('ref');
+    if (fromUrl && REF_CODE.test(fromUrl)) {
+      localStorage.setItem(REF_KEY, JSON.stringify({ code: fromUrl.toUpperCase(), at: Date.now() }));
+    }
+  } catch {}
+  function streamerCode() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
+      if (saved && REF_CODE.test(saved.code) && Date.now() - saved.at < REF_DAYS * 864e5) return saved.code;
+    } catch {}
+    return null;
+  }
+
   // ---------- subscribe (Stripe payment link with the server id) ----------
   // The bot reads client_reference_id from the finished checkout and turns Premium on for that server.
   const payLink = /^https:\/\/buy\.stripe\.com\//.test(String(cfg.paymentLink || '')) ? cfg.paymentLink : null;
@@ -77,7 +95,9 @@
     if (!id) { showError('bad'); return field.focus(); }
     showError(null);
     const url = new URL(payLink);
-    url.searchParams.set('client_reference_id', id);
+    // "<server id>_<streamer code>" when the visitor came through a streamer link; the bot splits it.
+    const ref = streamerCode();
+    url.searchParams.set('client_reference_id', ref ? id + '_' + ref : id);
     window.location.href = url.toString();
   });
   field.addEventListener('input', () => { if (errorKey) showError(null); });
