@@ -18,7 +18,7 @@ https://discord.com/oauth2/authorize?client_id=SEU_ID&permissions=93248&scope=bo
 
 ### Assinatura do Premium
 
-O card do Premium tem um campo para o **ID do servidor** e o botão **Assinar Premium**. Ele abre o `paymentLink` de `config.js` (o Payment Link do Stripe, o mesmo `STRIPE_PAYMENT_LINK` do bot) com `?client_reference_id=<ID do servidor>`. O bot lê esse ID no pagamento concluído e liga o Premium daquele servidor sozinho. O campo aceita o ID ou o link de qualquer canal do servidor. Ao sair do modo de teste do Stripe, troque o `paymentLink` pelo link de produção. `portalUrl` (opcional) mostra no FAQ o link para cancelar.
+O card do Premium tem um campo para o **ID do servidor** e o botão **Assinar Premium**. Ele abre o `paymentLink` de `config.js` (o Payment Link do Stripe, o mesmo `STRIPE_PAYMENT_LINK` do bot) com `?client_reference_id=<ID do servidor>`. O bot lê esse ID no pagamento concluído e liga o Premium daquele servidor sozinho. O campo aceita o ID ou o link de qualquer canal do servidor. Quem chega pelo link de um streamer (`?ref=CODIGO`) fica com o código guardado no navegador por 30 dias, e o pagamento leva `<ID do servidor>_CODIGO`, que o bot usa para pagar a comissão do streamer (os códigos são criados no bot com `/premium streamer-add`). Ao sair do modo de teste do Stripe, troque o `paymentLink` pelo link de produção. `portalUrl` (opcional) mostra no FAQ o link para cancelar.
 
 ## Ver localmente
 
