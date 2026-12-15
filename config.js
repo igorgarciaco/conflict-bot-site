@@ -18,5 +18,5 @@ window.SITE_CONFIG = {
   // Endereço da função do painel no Supabase (o mesmo PANEL_API_URL do .env do bot),
   // ex.: https://abcdefghijklmnop.supabase.co/functions/v1/panel. Vazio esconde o link "Painel" no topo.
   // O painel em si fica neste site, em /painel/.
-  panelApi: '',
+  panelApi: 'https://yuaxvncbvfpxmoqhkahd.supabase.co/functions/v1/panel',
 };
