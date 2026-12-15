@@ -15,4 +15,7 @@ window.SITE_CONFIG = {
   // Link de login do portal do cliente do Stripe (https://billing.stripe.com/p/login/...),
   // onde quem assinou cancela ou troca o cartão. Vazio esconde o link no FAQ.
   portalUrl: 'https://billing.stripe.com/p/login/eVq5kE1m598n5NQ1Zycwg00',
+  // Endereço do painel web do bot (PANEL_URL no .env do bot, ex.: https://conflictbot.duckdns.org).
+  // Vazio esconde o link "Painel" no topo.
+  panelUrl: '',
 };
