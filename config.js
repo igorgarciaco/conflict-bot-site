@@ -15,8 +15,8 @@ window.SITE_CONFIG = {
   // Link de login do portal do cliente do Stripe (https://billing.stripe.com/p/login/...),
   // onde quem assinou cancela ou troca o cartão. Vazio esconde o link no FAQ.
   portalUrl: 'https://billing.stripe.com/p/login/eVq5kE1m598n5NQ1Zycwg00',
-  // Endereço do Worker do painel na Cloudflare (o mesmo PANEL_API_URL do .env do bot),
-  // ex.: https://conflict-panel.seu-nome.workers.dev. Vazio esconde o link "Painel" no topo.
+  // Endereço da função do painel no Supabase (o mesmo PANEL_API_URL do .env do bot),
+  // ex.: https://abcdefghijklmnop.supabase.co/functions/v1/panel. Vazio esconde o link "Painel" no topo.
   // O painel em si fica neste site, em /painel/.
   panelApi: '',
 };

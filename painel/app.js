@@ -1,4 +1,4 @@
-/* Conflict Bot web panel, on the site (GitHub Pages). Its data comes from the panel Worker (Cloudflare),
+/* Conflict Bot web panel, on the site (GitHub Pages). Its data comes from the panel function (Supabase),
    which the bot keeps up to date; changes made here are queued there and applied by the bot in a few seconds.
    No framework: a hash router and a small DOM helper. Everything from the server goes in as text, never as HTML. */
 (() => {
@@ -8,7 +8,7 @@
   const TOKEN_KEY = 'panelToken';
   const loginUrl = API ? `${API}/auth/login` : '#';
 
-  // Back from the Discord login: the Worker puts the session in the #fragment. Keep it and clean the address.
+  // Back from the Discord login: the panel function puts the session in the #fragment. Keep it and clean the address.
   let loginFailed = false;
   {
     const frag = new URLSearchParams(location.hash.replace(/^#/, ''));
