@@ -102,6 +102,13 @@
   });
   field.addEventListener('input', () => { if (errorKey) showError(null); });
 
+  // Web panel of the bot (server admins and streamers log in with Discord).
+  if (/^https:\/\//.test(String(cfg.panelApi || ''))) {
+    const p = document.getElementById('panel-link');
+    p.href = 'painel/';
+    p.hidden = false;
+  }
+
   if (cfg.supportUrl) {
     const s = document.querySelector('.support');
     s.href = cfg.supportUrl;
