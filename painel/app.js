@@ -285,7 +285,7 @@
     { key: 'reportChannelId', kind: 'channel', label: 'Canal de relatório', help: 'Onde o /report close publica.' },
     { key: 'raidChannelId', kind: 'channel', label: 'Canal de raids', help: 'Alertas de raid e planos de raid.', premium: true },
     { key: 'raidPingRoleId', kind: 'role', label: 'Cargo pingado nos raids', help: 'Ex.: Defensores. Vazio = não pinga ninguém.', none: 'Não pingar', premium: true },
-    { key: 'saleChannelId', kind: 'channel', label: 'Canal de vendas', help: 'Filas de venda (/sale-plan).', premium: true },
+    { key: 'saleChannelId', kind: 'channel', label: 'Canal de vendas', help: 'Filas de venda (/sale-plan).' },
     { key: 'timezone', kind: 'timezone', label: 'Fuso horário', help: 'Fuso em que os oficiais digitam os horários.' },
   ];
 
@@ -296,10 +296,10 @@
     // Plan
     const features = [
       ['Conflitos, inscrições, reservas e presença', true],
-      ['Defesa automática, relatórios e /base', true],
+      ['Defesa automática, relatórios, /base e filas de venda', true],
       [p.maxOpenConflicts === null ? 'Conflitos abertos sem limite' : `Até ${p.maxOpenConflicts} conflitos abertos ao mesmo tempo`, p.maxOpenConflicts === null],
       ['Publicar conflito pelo print (/conflict from-image)', p.fromImage],
-      ['Alertas de raid, planos de raid e filas de venda', p.extras],
+      ['Alertas de raid e planos de raid', p.extras],
     ];
     const activeSubs = g.subscriptions.filter((s) => s.active);
     const planBox = h('section', { class: 'panel' },
